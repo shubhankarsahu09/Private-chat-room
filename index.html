@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Private Rooms | Entry Codes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-wrap">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span class="title">RoomCode</span>
+    </div>
+    <nav class="actions">
+      <button id="cta-create" class="btn btn-ghost">Create</button>
+      <button id="cta-join" class="btn btn-solid">Join</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <p class="eyebrow">Private rooms • One-time codes</p>
+      <h1>Spin up a private room, share the code, and jump in.</h1>
+      <p class="lede">
+        Create a room in one click, hand the code to your friends, and keep every space invitation-only.
+        No accounts, no friction.
+      </p>
+      <div class="pill-row">
+        <span class="pill">Instant code generator</span>
+        <span class="pill">Share-ready copy link</span>
+        <span class="pill">Recent rooms remembered</span>
+      </div>
+      <div class="note">
+        Tip: Codes stay on this device so you keep control. Delete them anytime.
+      </div>
+    </section>
+
+    <section class="cards">
+      <article class="card" id="create-card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Create</p>
+            <h2>Generate a fresh room</h2>
+          </div>
+          <div class="icon-circle">+</div>
+        </div>
+        <form id="create-form" class="stack">
+          <label class="field">
+            <span>Room name (optional)</span>
+            <input type="text" name="roomName" maxlength="40" placeholder="e.g., Design Huddle">
+          </label>
+          <button class="btn btn-solid" type="submit">Create room &amp; get code</button>
+        </form>
+        <div class="code-block" id="create-result" hidden>
+          <div>
+            <p class="eyebrow">Room code</p>
+            <div class="code-text" id="code-text">— — —</div>
+            <p class="dim" id="room-label"></p>
+          </div>
+          <div class="code-actions">
+            <button class="btn btn-ghost" id="copy-btn">Copy code</button>
+            <button class="btn btn-outline" id="share-btn">Share</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="join-card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Join</p>
+            <h2>Enter with a code</h2>
+          </div>
+          <div class="icon-circle">→</div>
+        </div>
+        <form id="join-form" class="stack">
+          <label class="field">
+            <span>Enter code</span>
+            <input type="text" name="roomCode" maxlength="10" placeholder="ABC-4921" required>
+          </label>
+          <button class="btn btn-solid" type="submit">Join room</button>
+        </form>
+        <div class="recent">
+          <div class="recent-head">
+            <p class="eyebrow">Recent rooms</p>
+            <button class="link-btn" id="clear-recent">Clear</button>
+          </div>
+          <div id="recent-list" class="recent-list">
+            <p class="dim">No rooms yet — create one to see it here.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
